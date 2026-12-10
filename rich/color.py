@@ -469,7 +469,9 @@ class Color(NamedTuple):
 
         else:  #  color_rgb:
             components = color_rgb.split(",")
-            if len(components) != 3:
+            if len(components) != 3 or not all(
+                component.strip() for component in components
+            ):
                 raise ColorParseError(
                     f"expected three components in {original_color!r}"
                 )

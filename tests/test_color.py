@@ -112,6 +112,14 @@ def test_parse_error() -> None:
         Color.parse("#xxyyzz")
 
 
+@pytest.mark.parametrize(
+    "color", ["rgb(1,,3)", "rgb(,1,2)", "rgb(1,2,)", "rgb(1, ,3)"]
+)
+def test_parse_error_for_empty_rgb_component(color: str) -> None:
+    with pytest.raises(ColorParseError):
+        Color.parse(color)
+
+
 def test_get_ansi_codes() -> None:
     assert Color.parse("default").get_ansi_codes() == ("39",)
     assert Color.parse("default").get_ansi_codes(False) == ("49",)
